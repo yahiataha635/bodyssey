@@ -1,5 +1,5 @@
 /* Bodyssey service worker — cache-first app shell so the game works offline. */
-const CACHE = 'bodyssey-v14';
+const CACHE = 'bodyssey-v15';
 const ASSETS = [
   './',
   './index.html',
