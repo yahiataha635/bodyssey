@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bodyssey — Learn the human body by playing</title>
+<meta name="description" content="Six systems of the body: place the organs, match them to their functions, then solve the clinical case. Works offline.">
+<meta name="theme-color" content="#f7f4ef">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bodyssey">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- one copy of the body silhouette, referenced by the play and study stages -->
+  <svg class="body-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="body-figure" viewBox="0 0 200 400">
+          <defs>
+            <linearGradient id="bodyGrad" gradientUnits="userSpaceOnUse" x1="100" y1="20" x2="100" y2="396">
+              <stop offset="0" stop-color="#17253f"/>
+              <stop offset="1" stop-color="#0f1a2e"/>
+            </linearGradient>
+          </defs>
+          <g class="body-figure">
+            <path d="M100 60 C 92 60 86 65 84 74 C 74 78 65 86 61 97 C 56 111 56 126 56 132 C 55 152 60 178 64 200 C 65 208 66 214 67 218 C 65 250 63 300 63 340 C 63 366 65 380 66 396 L 92 396 C 94 366 96 340 97 310 C 98 280 99 250 100 232 C 101 250 102 280 103 310 C 104 340 106 366 108 396 L 134 396 C 135 380 137 366 137 340 C 137 300 135 250 133 218 C 134 214 135 208 136 200 C 140 178 145 152 144 132 C 144 126 144 111 139 97 C 135 86 126 78 116 74 C 114 65 108 60 100 60 Z"
+              fill="url(#bodyGrad)" stroke="#3f9fd4" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M70 92 C 56 112 48 142 46 171" fill="none" stroke="#3f9fd4" stroke-width="19.5" stroke-linecap="round"/>
+            <path d="M70 92 C 56 112 48 142 46 171" fill="none" stroke="url(#bodyGrad)" stroke-width="17" stroke-linecap="round"/>
+            <path d="M130 92 C 144 112 152 142 154 171" fill="none" stroke="#3f9fd4" stroke-width="19.5" stroke-linecap="round"/>
+            <path d="M130 92 C 144 112 152 142 154 171" fill="none" stroke="url(#bodyGrad)" stroke-width="17" stroke-linecap="round"/>
+            <circle cx="100" cy="44" r="28" fill="url(#bodyGrad)" stroke="#3f9fd4" stroke-width="2.4"/>
+          </g>
+    </symbol>
+  </svg>
+
+
+<main id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen is-active" id="screen-home" aria-label="Home">
+    <header class="home-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M32 57S6 43 6 25C6 15 14 8 23 8c4 0 7 2 9 5 2-3 5-5 9-5 9 0 17 7 17 17 0 18-26 32-26 32z" fill="currentColor"/></svg>
+        </span>
+        <div class="brand-text">
+          <h1>Bodyssey</h1>
+          <p>Drag every organ home.</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="sound-btn" type="button" aria-label="Sound on" aria-pressed="true">
+        <span class="sound-on" aria-hidden="true">🔊</span><span class="sound-off" aria-hidden="true">🔇</span>
+      </button>
+    </header>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Explore · Learn · Discover</p>
+        <h2>Bodyssey</h2>
+        <p class="hero-sub">Your journey inside the human body.</p>
+        <p class="hero-note">Pick a system, drag each organ onto its spot. Miss one and you learn what that organ does.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 200 400" class="hero-body">
+          <path d="M100 60 C 92 60 86 65 84 74 C 74 78 65 86 61 97 C 56 111 56 126 56 132 C 55 152 60 178 64 200 C 65 208 66 214 67 218 C 65 250 63 300 63 340 C 63 366 65 380 66 396 L 92 396 C 94 366 96 340 97 310 C 98 280 99 250 100 232 C 101 250 102 280 103 310 C 104 340 106 366 108 396 L 134 396 C 135 380 137 366 137 340 C 137 300 135 250 133 218 C 134 214 135 208 136 200 C 140 178 145 152 144 132 C 144 126 144 111 139 97 C 135 86 126 78 116 74 C 114 65 108 60 100 60 Z"
+            fill="#f4e2d2" stroke="#d8b79c" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M70 92 C 56 112 48 142 46 171" fill="none" stroke="#f4e2d2" stroke-width="17" stroke-linecap="round"/>
+          <path d="M130 92 C 144 112 152 142 154 171" fill="none" stroke="#f4e2d2" stroke-width="17" stroke-linecap="round"/>
+          <circle cx="100" cy="44" r="28" fill="#f4e2d2" stroke="#d8b79c" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="home-tools">
+      <button class="btn btn-primary btn-sm" id="study-mode-btn" type="button">Study mode</button>
+      <button class="btn btn-soft btn-sm" id="challenge-mode-btn" type="button">Challenge mode</button>
+    </div>
+    <div class="home-tools">
+      <button class="btn btn-ghost btn-sm" id="my-code-btn" type="button">My results code</button>
+      <button class="btn btn-ghost btn-sm" id="class-btn" type="button">Class mode</button>
+    </div>
+    <div class="section-head">
+      <h2>Pick a system</h2>
+      <span class="pill" id="mastered-pill">0 / 3 done</span>
+    </div>
+    <div class="level-list" id="level-list"></div>
+
+    <div class="sheet" id="code-sheet" hidden>
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span>My results code</span>
+          <button class="toast-x" id="code-close" type="button" aria-label="Close" style="background:#f0ecf8;color:#4a4463">×</button>
+        </div>
+        <p class="sheet-fn">Type your name, then copy the code and send it to your teacher. It holds only your best scores for each system. Nothing is uploaded anywhere.</p>
+        <input class="code-name" id="code-name" type="text" maxlength="24" placeholder="Your name or initials" autocomplete="name">
+        <textarea class="code-out" id="code-out" readonly rows="4" spellcheck="false"></textarea>
+        <div class="code-actions">
+          <button class="btn btn-primary" id="code-copy" type="button">Copy code</button>
+        </div>
+        <p class="class-msg" id="code-msg" hidden></p>
+      </div>
+    </div>
+
+    <div class="sheet" id="pick-sheet" hidden>
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span id="pick-title">Study mode</span>
+          <button class="toast-x" id="pick-close" type="button" aria-label="Close" style="background:#22304a;color:#dbe7ff">×</button>
+        </div>
+        <p class="sheet-fn" id="pick-lead">Pick a system to read.</p>
+        <div class="pick-list" id="pick-list"></div>
+      </div>
+    </div>
+
+
+    <button class="mode-card" id="cases-card" type="button">
+      <span class="mode-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 13v2a5 5 0 0 0 5 5 4 4 0 0 0 4-4v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="11" r="2.4" fill="currentColor"/></svg>
+      </span>
+      <span class="mode-main">
+        <strong>Clinical cases</strong>
+        <span id="cases-sub">Read the symptom, name the organ responsible. 36 cases across all six systems.</span>
+      </span>
+      <span class="mode-go" aria-hidden="true">›</span>
+    </button>
+
+    <div class="tip">
+      <span class="tip-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10M12 13l4.5 4.5M12 13L7.5 17.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/></svg>
+      </span>
+      <p><b>How to play:</b> drag an organ onto the body, or tap it and then tap a spot. Right spot scores points. Wrong spot tells you what that organ really does.</p>
+    </div>
+
+    <footer class="home-foot">
+      <button class="btn btn-soft" id="install-btn" type="button" hidden>Install app</button>
+      <p>Works offline · best scores stay on this device</p>
+    </footer>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="screen" id="screen-game" aria-label="Level">
+    <header class="game-top">
+      <button class="icon-btn" id="back-btn" type="button" aria-label="Back to systems">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="game-title">
+        <strong id="game-name">Digestive</strong>
+        <span class="pill pill-sm" id="game-progress">0 / 12 placed</span>
+      </div>
+      <div class="score-box" aria-live="polite">
+        <strong id="game-score">0</strong><span>pts</span>
+      </div>
+    </header>
+
+    <div class="stage-bar" id="stage-bar">
+      <div class="stage-pills">
+        <button class="stage-pill" type="button" data-stage="1">1 · Place</button>
+        <button class="stage-pill" type="button" data-stage="2">2 · Match</button>
+        <button class="stage-pill" type="button" data-stage="3">3 · Case</button>
+      </div>
+      <div class="stage-tools">
+        <span class="timer-chip" id="timer-chip" hidden>1:40</span>
+        <button class="tool-btn" id="hint-btn" type="button" aria-label="Hint (costs 5 points)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6v.5h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="tool-btn" id="study-btn" type="button" aria-label="Study this system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+        <button class="tool-btn" id="challenge-btn" type="button" aria-label="Challenge mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <div class="stage-wrap" id="stage-wrap">
+      <div class="stage" id="stage">
+        <div class="stage-art" id="stage-art"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+    </div>
+
+    <div class="tray-wrap">
+      <p class="tray-hint" id="tray-hint">Drag an organ onto its spot on the body</p>
+      <div class="tray" id="tray" role="list"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <div class="toast-head">
+        <span class="toast-tag" id="toast-tag">Not quite</span>
+        <button class="toast-x" id="toast-x" type="button" aria-label="Dismiss">×</button>
+      </div>
+      <p class="toast-title" id="toast-title"></p>
+      <p class="toast-body" id="toast-body"></p>
+    </div>
+
+    <div class="modal" id="complete-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+        <div class="stars" id="complete-stars" aria-hidden="true"></div>
+        <h2 id="complete-title">System complete</h2>
+        <p class="complete-score"><strong id="complete-points">0</strong> points · <span id="complete-misses">0 misses</span></p>
+        <div class="recap" id="complete-recap"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="replay-btn" type="button">Play again</button>
+          <button class="btn btn-primary" id="next-btn" type="button">Next system</button>
+        </div>
+        <button class="link-btn" id="home-btn" type="button">Back to all systems</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STUDY ============ -->
+  <section class="screen" id="screen-study" aria-label="Study">
+    <header class="game-top">
+      <button class="icon-btn" id="study-back" type="button" aria-label="Back to systems">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="game-title">
+        <strong id="study-name">Digestive</strong>
+        <span class="pill pill-sm">Study</span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="study-play" type="button">Play</button>
+    </header>
+    <div class="round-tabs" id="study-rounds" hidden></div>
+    <div class="study-stage-wrap" id="study-stage-wrap">
+      <div class="stage" id="study-stage"><div class="stage-art" id="study-stage-art"></div><div class="slots" id="study-slots"></div></div>
+    </div>
+    <p class="tray-hint">Tap an organ to read what it does</p>
+    <div class="study-list" id="study-list"></div>
+    <div class="sheet" id="study-sheet" hidden>
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span id="sheet-name">Organ</span>
+          <button class="toast-x" id="sheet-close" type="button" aria-label="Close" style="background:#f0ecf8;color:#4a4463">×</button>
+        </div>
+        <p class="sheet-sys" id="sheet-sys"></p>
+        <p class="sheet-fn" id="sheet-fn"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLINICAL CASES ============ -->
+  <section class="screen" id="screen-cases" aria-label="Clinical cases">
+    <header class="game-top">
+      <button class="icon-btn" id="cases-back" type="button" aria-label="Back to systems">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="game-title">
+        <strong id="case-title">Clinical cases</strong>
+        <span class="pill pill-sm" id="case-progress">1 / 12</span>
+      </div>
+      <div class="score-box"><strong id="case-score">0</strong><span>pts</span></div>
+    </header>
+    <div class="case-body" id="case-body"></div>
+  </section>
+
+
+  <!-- ============ CLASS MODE ============ -->
+  <section class="screen" id="screen-class" aria-label="Class mode">
+    <header class="game-top">
+      <button class="icon-btn" id="class-back" type="button" aria-label="Back to systems">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="game-title">
+        <strong>Class mode</strong>
+        <span class="pill pill-sm" id="class-count">0 players</span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="class-export" type="button">CSV</button>
+    </header>
+    <div class="class-body">
+      <p class="class-lead">Players tap <b>My results code</b> on the home screen and send you the code. Paste the codes below, one per line. Everything stays on this phone: no server, works offline.</p>
+      <textarea class="class-input" id="class-codes" rows="4" placeholder="Paste result codes here, one per line" spellcheck="false"></textarea>
+      <div class="class-actions">
+        <button class="btn btn-primary" id="class-read" type="button">Read codes</button>
+        <button class="btn btn-ghost" id="class-clear" type="button">Clear</button>
+      </div>
+      <p class="class-msg" id="class-msg" hidden></p>
+      <div class="class-table-wrap" id="class-table-wrap" hidden></div>
+    </div>
+  </section>
+</main>
+
+<script src="levels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
