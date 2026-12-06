@@ -74,6 +74,13 @@ main { padding: 12px 18px 26px; }
 .msg.is-bad { color: var(--bad); }
 .msg.is-good { color: var(--good); }
 
+#password-label { margin-top: 12px; }
+.alt {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.alt-note { font-size: 12px; font-weight: 700; color: var(--muted); }
+
 .bar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 2px 2px 12px;

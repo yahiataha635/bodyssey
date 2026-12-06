@@ -24,11 +24,17 @@
   <!-- ---------- sign in ---------- -->
   <section class="card" id="signin" hidden>
     <h2>Teacher sign in</h2>
-    <p class="lead">Scores come straight from the game. Sign in with the class email and we send a one-time link; open it and you stay signed in on this device.</p>
+    <p class="lead">Scores come straight from the game. Sign in with the class email and password; this device stays signed in after that.</p>
     <label class="label" for="email">Email</label>
-    <input class="field" id="email" type="email" inputmode="email" autocomplete="email" spellcheck="false">
-    <button class="btn btn-primary" id="send-link" type="button">Email me a sign-in link</button>
+    <input class="field" id="email" type="email" inputmode="email" autocomplete="username" spellcheck="false">
+    <label class="label" for="password" id="password-label">Password</label>
+    <input class="field" id="password" type="password" autocomplete="current-password">
+    <button class="btn btn-primary" id="sign-in" type="button">Sign in</button>
     <p class="msg" id="signin-msg" hidden></p>
+    <div class="alt">
+      <span class="alt-note">Forgot it, or no password yet?</span>
+      <button class="btn btn-ghost btn-sm" id="send-link" type="button">Email me a sign-in link</button>
+    </div>
   </section>
 
   <!-- ---------- board ---------- -->

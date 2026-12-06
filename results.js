@@ -27,6 +27,8 @@
   var els = {
     signin: $('#signin'),
     email: $('#email'),
+    password: $('#password'),
+    signIn: $('#sign-in'),
     sendLink: $('#send-link'),
     signinMsg: $('#signin-msg'),
     board: $('#board'),
@@ -225,6 +227,7 @@
     els.signout.hidden = true;
     els.signin.hidden = false;
     if (!els.email.value) els.email.value = '';
+    if (els.password) els.password.value = '';
     els.email.focus();
   }
 
@@ -234,6 +237,60 @@
     els.board.hidden = false;
     tick();
     startPolling();
+  }
+
+  /* Email + password is the main way in: no email is sent, so it never waits on
+     the mail rate limit. The link stays as the fallback for a forgotten password. */
+  function signIn() {
+    var email = String(els.email.value || '').trim();
+    var pass = String(els.password.value || '');
+    els.signinMsg.hidden = false;
+    els.signinMsg.classList.remove('is-bad', 'is-good');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      els.signinMsg.classList.add('is-bad');
+      els.signinMsg.textContent = 'That does not look like an email address.';
+      return;
+    }
+    if (!pass) {
+      els.signinMsg.classList.add('is-bad');
+      els.signinMsg.textContent = 'Type the password as well.';
+      return;
+    }
+    els.signIn.disabled = true;
+    els.signinMsg.textContent = 'Signing in\u2026';
+    fetch(BASE + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': KEY },
+      body: JSON.stringify({ email: email, password: pass })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var body = {};
+        try { body = JSON.parse(t) || {}; } catch (e) {}
+        if (!r.ok) throw new Error(describeSignIn(r.status, body));
+        return body;
+      });
+    }).then(function (body) {
+      if (!body.access_token) throw new Error('Could not sign in. Try again.');
+      saveSession({
+        access_token: body.access_token,
+        refresh_token: body.refresh_token || '',
+        expires_at: Date.now() + (Number(body.expires_in || 3600) * 1000)
+      });
+      els.password.value = '';
+      els.signinMsg.hidden = true;
+      els.signinMsg.classList.remove('is-bad', 'is-good');
+      showBoard();
+    }).catch(function (e) {
+      els.signinMsg.classList.add('is-bad');
+      els.signinMsg.textContent = String((e && e.message) || e);
+    }).then(function () { els.signIn.disabled = false; });
+  }
+
+  function describeSignIn(status, body) {
+    if (status === 400 || status === 401) return 'That email and password do not match.';
+    if (status === 429) return 'Too many tries just now. Wait a minute and try again.';
+    var m = (body && (body.msg || body.error_description || body.error)) || '';
+    return 'Could not sign in (' + status + ')' + (m ? ': ' + m : '.');
   }
 
   function sendLink() {
@@ -328,8 +385,10 @@
     return;
   }
 
+  els.signIn.addEventListener('click', signIn);
   els.sendLink.addEventListener('click', sendLink);
-  els.email.addEventListener('keydown', function (e) { if (e.key === 'Enter') sendLink(); });
+  els.email.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); els.password.focus(); } });
+  els.password.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); signIn(); } });
   els.refresh.addEventListener('click', tick);
   els.csv.addEventListener('click', csv);
   els.signout.addEventListener('click', signOut);
