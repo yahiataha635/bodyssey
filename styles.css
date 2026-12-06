@@ -894,3 +894,9 @@ body {
   color: #f2f7ff;
 }
 .tray-hint { max-width: 100%; }
+
+/* ---- live results: name + send status inside the complete modal ---- */
+.send-row { margin: 4px 0 14px; }
+.send-row .code-name { margin-top: 0; }
+.send-msg { margin: 8px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+.send-msg.is-bad { color: #fca5a5; }

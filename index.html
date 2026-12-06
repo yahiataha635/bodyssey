@@ -198,6 +198,10 @@
         <h2 id="complete-title">System complete</h2>
         <p class="complete-score"><strong id="complete-points">0</strong> points · <span id="complete-misses">0 misses</span></p>
         <div class="recap" id="complete-recap"></div>
+        <div class="send-row" id="send-row" hidden>
+          <input class="code-name" id="send-name" type="text" maxlength="24" placeholder="Your name, so your teacher sees this" autocomplete="name">
+          <p class="send-msg" id="send-msg" hidden></p>
+        </div>
         <div class="modal-actions">
           <button class="btn btn-ghost" id="replay-btn" type="button">Play again</button>
           <button class="btn btn-primary" id="next-btn" type="button">Next system</button>
@@ -279,6 +283,8 @@
 </main>
 
 <script src="levels.js"></script>
+<script src="config.js"></script>
+<script src="results-sync.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

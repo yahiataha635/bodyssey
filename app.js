@@ -94,7 +94,10 @@
     pickTitle: $('#pick-title'),
     pickLead: $('#pick-lead'),
     pickList: $('#pick-list'),
-    pickClose: $('#pick-close')
+    pickClose: $('#pick-close'),
+    sendRow: $('#send-row'),
+    sendName: $('#send-name'),
+    sendMsg: $('#send-msg')
   };
 
   var store = {
@@ -213,7 +216,11 @@
   /* ---------------- progress ---------------- */
 
   function stageDone(id, stage) { return !!store.get('bb.stage.' + id + '.' + stage, false); }
-  function markStage(id, stage) { store.set('bb.stage.' + id + '.' + stage, true); }
+  function markStage(id, stage) {
+    store.set('bb.stage.' + id + '.' + stage, true);
+    /* live results: hand the finished level to the class backend */
+    if (window.BodysseySync) window.BodysseySync.submit(id);
+  }
 
   function stagesDone(id) {
     var n = 0;
@@ -643,6 +650,37 @@
 
   /* ---------------- modal ---------------- */
 
+  /* Live results: the player's name, and whether the score reached the teacher.
+     Only shown when the class backend is configured; otherwise the modal is
+     exactly as before. */
+  function showSend(systemId) {
+    if (!els.sendRow) return;
+    if (!systemId || !window.BodysseySync || !window.BodysseySync.enabled()) {
+      els.sendRow.hidden = true;
+      return;
+    }
+    els.sendRow.hidden = false;
+    els.sendName.value = store.get('bb.name', '') || '';
+    paintSend(window.BodysseySync.status());
+    if (els.sendName.value) window.BodysseySync.submit(systemId);
+  }
+
+  function paintSend(status) {
+    if (!els.sendRow || els.sendRow.hidden) return;
+    var named = !!String(els.sendName.value || '').trim();
+    els.sendMsg.hidden = false;
+    els.sendMsg.classList.remove('is-bad');
+    if (!named) {
+      els.sendMsg.textContent = 'Type your name so your score reaches your teacher.';
+    } else if (status === 'sent') {
+      els.sendMsg.textContent = 'Sent to your teacher.';
+    } else if (status === 'queued') {
+      els.sendMsg.textContent = 'Saved on this device. It goes out when you are back online.';
+    } else {
+      els.sendMsg.textContent = 'Sending\u2026';
+    }
+  }
+
   function showComplete(o) {
     var stars = o.stars || 0;
     els.stars.hidden = !stars;
@@ -660,6 +698,7 @@
     els.nextBtn.onclick = function () { els.modal.hidden = true; (o.primaryAction || openHome)(); };
     els.homeBtn.hidden = !!o.hideLink;
     els.homeBtn.onclick = function () { els.modal.hidden = true; openHome(); };
+    showSend(o.sendFor);
     els.modal.hidden = false;
     var card = els.modal.querySelector('.modal-card');
     if (card) card.scrollTop = 0;
@@ -682,6 +721,7 @@
       }).join('');
       showComplete({
         title: 'Stage 1 complete',
+        sendFor: sys.id,
         points: state.score,
         misses: state.misses,
         stars: stars,
@@ -1400,6 +1440,15 @@
   els.codeSheet.addEventListener('click', function (e) { if (e.target === els.codeSheet) els.codeSheet.hidden = true; });
   els.codeName.addEventListener('input', function () { els.codeOut.value = makeCode(); });
   els.codeCopy.addEventListener('click', copyCode);
+  if (els.sendName) {
+    els.sendName.addEventListener('input', function () {
+      var name = String(els.sendName.value || '').trim().slice(0, 24);
+      store.set('bb.name', name);
+      if (name && state.systemId && window.BodysseySync) window.BodysseySync.submit(state.systemId);
+      paintSend(window.BodysseySync ? window.BodysseySync.status() : '');
+    });
+    if (window.BodysseySync) window.BodysseySync.on(function (status) { paintSend(status); });
+  }
   els.classRead.addEventListener('click', readCodes);
   els.classClear.addEventListener('click', function () { els.classCodes.value = ''; els.classMsg.hidden = true; });
   els.classExport.addEventListener('click', exportCsv);

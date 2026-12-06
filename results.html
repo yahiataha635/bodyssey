@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bodyssey — class results</title>
+<meta name="theme-color" content="#05070f">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="results.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-main">
+    <p class="eyebrow">Bodyssey</p>
+    <h1>Class results</h1>
+  </div>
+  <button class="btn btn-ghost btn-sm" id="signout" type="button" hidden>Sign out</button>
+</header>
+
+<main>
+
+  <!-- ---------- sign in ---------- -->
+  <section class="card" id="signin" hidden>
+    <h2>Teacher sign in</h2>
+    <p class="lead">Scores come straight from the game. Sign in with the class email and we send a one-time link; open it and you stay signed in on this device.</p>
+    <label class="label" for="email">Email</label>
+    <input class="field" id="email" type="email" inputmode="email" autocomplete="email" spellcheck="false">
+    <button class="btn btn-primary" id="send-link" type="button">Email me a sign-in link</button>
+    <p class="msg" id="signin-msg" hidden></p>
+  </section>
+
+  <!-- ---------- board ---------- -->
+  <section id="board" hidden>
+    <div class="bar">
+      <span class="live" id="live"><i></i><span id="live-label">Live</span></span>
+      <span class="meta" id="meta">Loading…</span>
+    </div>
+    <div class="players" id="players"></div>
+    <p class="empty" id="empty" hidden>No results yet. Players show up here the moment they finish a level.</p>
+    <div class="actions">
+      <button class="btn" id="refresh" type="button">Refresh now</button>
+      <button class="btn" id="csv" type="button">Download CSV</button>
+    </div>
+    <p class="msg" id="msg" hidden></p>
+  </section>
+
+  <p class="msg" id="boot-msg" hidden></p>
+</main>
+
+<footer>
+  <span>Bodyssey · six systems of the body</span>
+  <a href="index.html">Open the game</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="results.js"></script>
+</body>
+</html>
