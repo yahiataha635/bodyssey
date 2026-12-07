@@ -1271,9 +1271,11 @@
   }
 
   function makeCode() {
-    var name = (els.codeName.value || '').trim().slice(0, 24) || 'Player';
-    store.set('bb.name', name);
-    var payload = { v: 1, n: name, d: new Date().toISOString().slice(0, 10), s: myResults() };
+    /* Only a name the player actually typed is kept. An empty field keeps nothing,
+       so nothing is sent for that player. */
+    var typed = (els.codeName.value || '').trim().slice(0, 24);
+    store.set('bb.name', typed);
+    var payload = { v: 1, n: typed || 'Player', d: new Date().toISOString().slice(0, 10), s: myResults() };
     return 'BOD1.' + b64url(JSON.stringify(payload));
   }
 
