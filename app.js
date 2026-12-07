@@ -671,7 +671,7 @@
     els.sendMsg.hidden = false;
     els.sendMsg.classList.remove('is-bad');
     if (!named) {
-      els.sendMsg.textContent = 'Type your name so your score reaches your teacher.';
+      els.sendMsg.textContent = 'Your name and this score go to your teacher. Leave it blank to play without sending anything.';
     } else if (status === 'sent') {
       els.sendMsg.textContent = 'Sent to your teacher.';
     } else if (status === 'queued') {
