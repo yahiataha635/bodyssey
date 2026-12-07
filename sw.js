@@ -1,5 +1,5 @@
 /* Bodyssey service worker — newest copy when online, saved copy when offline. */
-const CACHE = 'bodyssey-v19';
+const CACHE = 'bodyssey-v20';
 const ASSETS = [
   './',
   './index.html',

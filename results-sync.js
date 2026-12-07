@@ -44,6 +44,13 @@
     return String(get('bb.name', '') || '').trim().slice(0, 24);
   }
 
+  /* A phone that opened "My results code" with an empty field under an older
+     version saved the placeholder "Player" as its name. That is not a name the
+     player typed, so it is cleared once here and nothing is sent for it. */
+  if (playerName() === 'Player') {
+    try { localStorage.removeItem('bb.name'); } catch (e) {}
+  }
+
   function stagesDone(id) {
     var n = 0;
     for (var s = 1; s <= 3; s++) { if (get('bb.stage.' + id + '.' + s, false)) n++; }
