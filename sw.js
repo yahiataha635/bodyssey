@@ -1,5 +1,5 @@
-/* Bodyssey service worker — cache-first app shell so the game works offline. */
-const CACHE = 'bodyssey-v17';
+/* Bodyssey service worker — newest copy when online, saved copy when offline. */
+const CACHE = 'bodyssey-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -30,6 +30,8 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/* Online: always ask the network first (revalidated, so unchanged files cost a 304),
+   and keep the fresh copy for offline. Offline: serve the saved copy. */
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -37,13 +39,18 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
+    fetch(req, { cache: 'no-cache' }).then((res) => {
+      if (res && res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match('./index.html'));
+      }
+      return res;
+    }).catch(() => {
+      return caches.match(req, { ignoreSearch: true }).then((hit) => {
+        if (hit) return hit;
+        if (req.mode === 'navigate') return caches.match('./index.html');
+        return Response.error();
+      });
     })
   );
 });
