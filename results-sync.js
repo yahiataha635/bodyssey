@@ -17,7 +17,7 @@
   var ENDPOINT = ON ? BASE + '/rest/v1/rpc/submit_result' : '';
   var OUTBOX = 'bb.outbox';
   var PID = 'bb.pid';
-  var SYSTEMS = ['digestive', 'nervous', 'circulatory', 'respiratory', 'excretory', 'reproduction'];
+  var SYSTEMS = ['digestive', 'nervous', 'circulatory', 'respiratory', 'excretory', 'reproductive'];
 
   var listeners = [];
   var flushing = false;
