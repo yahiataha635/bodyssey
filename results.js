@@ -20,7 +20,7 @@
     { id: 'circulatory', label: 'Circulatory' },
     { id: 'respiratory', label: 'Respiratory' },
     { id: 'excretory', label: 'Excretory' },
-    { id: 'reproduction', label: 'Reproduction' }
+    { id: 'reproductive', label: 'Reproduction' }
   ];
 
   var $ = function (s) { return document.querySelector(s); };
