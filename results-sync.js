@@ -63,7 +63,7 @@
       t: Date.now(),
       player_id: deviceId(),
       player_name: playerName() || 'Player',
-      system_id: systemId,
+      system_id: systemId === 'reproductive' ? 'reproduction' : systemId,
       score: Number(best.score) || 0,
       stars: Number(best.stars) || 0,
       stages_done: stagesDone(systemId)
